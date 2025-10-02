@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent Platform - 智能助手研究平台</title>
+
+  <!-- Font Awesome -->
+  <script>window.FontAwesomeConfig = {autoReplaceSvg: 'nest'};</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+            <div class="flex items-center">
+                <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center ai-glow">
+                    <i class="fa-solid fa-brain text-white text-lg"></i>
+                </div>
+                <div class="ml-3">
+                    <h1 class="text-xl font-bold text-gray-900">AI Agent</h1>
+                    <p class="text-xs text-gray-500">Research Platform</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav id="main-navigation" class="flex-1 py-4">
+            <div class="px-4 mb-6">
+                <div class="flex items-center px-3 py-2 bg-blue-50 rounded-lg border border-blue-100">
+                    <i class="fa-solid fa-home text-blue-600 mr-3"></i>
+                    <span class="text-sm font-medium text-blue-700">首页</span>
+                </div>
+            </div>
+
+            <!-- Agent Section -->
+            <div id="agent-section" class="px-4 mb-6">
+                <div class="mb-3">
+                    <div class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-robot text-purple-500 mr-3"></i>
+                        <span class="text-sm font-medium">Agent</span>
+                        <i class="fa-solid fa-chevron-down ml-auto text-xs"></i>
+                    </div>
+                </div>
+                <div class="ml-6 space-y-2">
+                    <div class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-lightbulb text-yellow-500 mr-3 text-sm"></i>
+                        <span class="text-sm">需求助手</span>
+                    </div>
+                    <div class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-code text-green-500 mr-3 text-sm"></i>
+                        <span class="text-sm">代码助手</span>
+                    </div>
+                    <div class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-flask text-orange-500 mr-3 text-sm"></i>
+                        <span class="text-sm">测试助手</span>
+                    </div>
+                    <div class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-database text-blue-500 mr-3 text-sm"></i>
+                        <span class="text-sm">知识库助手</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Configuration -->
+            <div id="model-config-section" class="px-4 mb-6">
+                <div class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-sliders text-indigo-500 mr-3"></i>
+                    <span class="text-sm font-medium">模型配置</span>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div id="settings-section" class="px-4 mb-6">
+                <div class="flex items-center px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-cog text-gray-500 mr-3"></i>
+                    <span class="text-sm font-medium">设置</span>
+                </div>
+            </div>
+
+            <!-- Additional Navigation Items -->
+            <div id="additional-nav" class="px-4 space-y-2">
+                <div class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-chart-line text-pink-500 mr-3"></i>
+                    <span class="text-sm">Analytics</span>
+                </div>
+                <div class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-users text-cyan-500 mr-3"></i>
+                    <span class="text-sm">Team</span>
+                </div>
+                <div class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-plug text-red-500 mr-3"></i>
+                    <span class="text-sm">Integrations</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- User Profile -->
+        <div id="user-profile" class="p-4 border-t border-gray-100">
+            <div class="flex items-center">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-10 h-10 rounded-full">
+                <div class="ml-3 flex-1">
+                    <p class="text-sm font-medium text-gray-900">开发者</p>
+                    <p class="text-xs text-gray-500">Premium Plan</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: AI Chat Column -->
+    <div id="ai-chat-column" class="w-80 bg-white border-r border-gray-200 flex flex-col shadow-lg">
+        <!-- Chat Header -->
+        <div id="chat-header" class="p-4 border-b border-gray-100">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-comments text-white text-sm"></i>
+                    </div>
+                    <h2 class="text-lg font-semibold text-gray-900">AI Assistant</h2>
+                </div>
+                <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-lg">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4">
+            <!-- AI Message -->
+            <div class="chat-bubble">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-robot text-white text-sm"></i>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-3 max-w-full">
+                        <p class="text-sm text-gray-800">您好！我是您的AI助手，可以帮助您进行需求分析、代码生成、测试设计等工作。请告诉我您需要什么帮助？</p>
+                        <div class="flex items-center mt-2 space-x-2">
+                            <button class="text-xs text-gray-500 hover:text-gray-700">
+                                <i class="fa-solid fa-thumbs-up mr-1"></i>
+                            </button>
+                            <button class="text-xs text-gray-500 hover:text-gray-700">
+                                <i class="fa-solid fa-thumbs-down mr-1"></i>
+                            </button>
+                            <button class="text-xs text-gray-500 hover:text-gray-700">
+                                <i class="fa-solid fa-copy mr-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Message -->
+            <div class="chat-bubble">
+                <div class="flex items-start space-x-3 justify-end">
+                    <div class="bg-blue-500 rounded-lg p-3 max-w-full">
+                        <p class="text-sm text-white">帮我分析一下电商平台的用户管理系统需求</p>
+                    </div>
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-8 h-8 rounded-full flex-shrink-0">
+                </div>
+            </div>
+
+            <!-- AI Response with Tools -->
+            <div class="chat-bubble">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center flex-shrink-0 ai-pulse">
+                        <i class="fa-solid fa-robot text-white text-sm"></i>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-3 max-w-full">
+                        <p class="text-sm text-gray-800 mb-3">我正在为您分析电商平台用户管理系统的需求，这将包括用户注册、认证、权限管理等核心功能模块。</p>
+                        
+                        <!-- Tool Cards -->
+                        <div class="space-y-2 mb-3">
+                            <div class="bg-white border border-gray-200 rounded-lg p-2">
+                                <div class="flex items-center">
+                                    <i class="fa-solid fa-search text-purple-500 mr-2"></i>
+                                    <span class="text-xs font-medium">正在进行深度调研...</span>
+                                    <div class="ml-auto">
+                                        <div class="w-4 h-4 border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-gray-200 rounded-lg p-2">
+                                <div class="flex items-center">
+                                    <i class="fa-solid fa-file-text text-blue-500 mr-2"></i>
+                                    <span class="text-xs font-medium">生成PRD文档</span>
+                                    <div class="ml-auto">
+                                        <i class="fa-solid fa-check text-green-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center mt-2 space-x-2">
+                            <button class="text-xs text-gray-500 hover:text-gray-700">
+                                <i class="fa-solid fa-thumbs-up mr-1"></i>
+                            </button>
+                            <button class="text-xs text-gray-500 hover:text-gray-700">
+                                <i class="fa-solid fa-thumbs-down mr-1"></i>
+                            </button>
+                            <button class="text-xs text-gray-500 hover:text-gray-700">
+                                <i class="fa-solid fa-share mr-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div id="chat-input" class="p-4 border-t border-gray-100">
+            <!-- Quick Tools - 输入框上方 -->
+            <div id="quick-tools" class="flex justify-center space-x-3 mb-3">
+                <button class="w-10 h-10 bg-purple-50 text-purple-700 rounded-lg hover:bg-purple-100 tool-card flex items-center justify-center" title="深度调研">
+                    <i class="fa-solid fa-search"></i>
+                </button>
+                <button class="w-10 h-10 bg-green-50 text-green-700 rounded-lg hover:bg-green-100 tool-card flex items-center justify-center" title="提示词优化">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </div>
+
+            <div class="relative">
+                <textarea class="w-full p-3 pr-12 border border-gray-200 rounded-lg resize-none text-sm" rows="2" placeholder="输入消息... 支持@提及、文档上传"></textarea>
+                <div class="absolute bottom-3 right-3 flex items-center space-x-2">
+                    <button class="p-1 text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <button class="p-1 text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-at"></i>
+                    </button>
+                    <button class="p-1 text-blue-500 hover:text-blue-600">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Model Selection - 输入框下方 -->
+            <div id="model-selector" class="mt-3">
+                <label class="text-xs text-gray-600 mb-1 block">选择模型</label>
+                <div class="relative">
+                    <select class="w-full p-2 bg-gray-50 border border-gray-200 rounded-lg text-sm appearance-none">
+                        <option>GPT-4 Turbo</option>
+                        <option>UX Pilot 3.5 Sonnet</option>
+                        <option>Gemini Pro</option>
+                        <option>Local Model</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-gray-400 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-between mt-3">
+                <div class="flex items-center space-x-2">
+                    <button class="p-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 text-xs">
+                        <i class="fa-solid fa-microphone mr-1"></i>
+                        语音
+                    </button>
+                    <button class="p-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 text-xs">
+                        <i class="fa-solid fa-image mr-1"></i>
+                        图片
+                    </button>
+                </div>
+                <button class="px-3 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-xs font-medium">
+                    新对话
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: Main Function Area -->
+    <div id="function-area" class="flex-1 bg-gray-50 overflow-y-auto neural-pattern">
+        <!-- Function Header -->
+        <div id="function-header" class="bg-white border-b border-gray-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">需求拆分结果</h2>
+                    <p class="text-gray-600 mt-1">电商平台用户管理系统 PRD 拆分</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-sm font-medium">
+                        <i class="fa-solid fa-download mr-2"></i>
+                        导出
+                    </button>
+                    <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm font-medium">
+                        <i class="fa-solid fa-refresh mr-2"></i>
+                        重新生成
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Epic Cards Container -->
+        <div id="epic-container" class="p-6">
+            <!-- Epic 1: 用户认证与授权 -->
+            <div id="epic-1" class="epic-card rounded-xl p-6 mb-6 border border-gray-200 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fa-solid fa-shield-halved text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Epic 1: 用户认证与授权</h3>
+                            <p class="text-gray-600">用户身份验证和权限管理核心功能</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">高优先级</span>
+                        <button class="p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fa-solid fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stories for Epic 1 -->
+                <div class="space-y-3">
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-user-plus text-green-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">用户注册功能</h4>
+                                    <p class="text-sm text-gray-600">支持邮箱、手机号注册，包含验证码验证</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">8 SP</span>
+                                <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">进行中</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-sign-in-alt text-blue-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">用户登录功能</h4>
+                                    <p class="text-sm text-gray-600">多种登录方式：密码登录、短信登录、第三方登录</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">5 SP</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">已完成</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-key text-orange-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">密码找回功能</h4>
+                                    <p class="text-sm text-gray-600">通过邮箱或手机号重置密码</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">3 SP</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">待开始</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-users-cog text-purple-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">角色权限管理</h4>
+                                    <p class="text-sm text-gray-600">RBAC权限模型，支持角色和权限分配</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">13 SP</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">待开始</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Epic Progress -->
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">进度</span>
+                        <span class="text-sm font-medium text-gray-900">1/4 完成</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div class="bg-blue-500 h-2 rounded-full" style="width: 25%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Epic 2: 用户信息管理 -->
+            <div id="epic-2" class="epic-card rounded-xl p-6 mb-6 border border-gray-200 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fa-solid fa-user-edit text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Epic 2: 用户信息管理</h3>
+                            <p class="text-gray-600">用户个人信息的维护和管理</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">中优先级</span>
+                        <button class="p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fa-solid fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stories for Epic 2 -->
+                <div class="space-y-3">
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-id-card text-indigo-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">用户资料管理</h4>
+                                    <p class="text-sm text-gray-600">基本信息编辑：姓名、头像、联系方式等</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">5 SP</span>
+                                <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">进行中</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-map-marker-alt text-red-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">收货地址管理</h4>
+                                    <p class="text-sm text-gray-600">添加、编辑、删除收货地址，设置默认地址</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">8 SP</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">待开始</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-bell text-yellow-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">通知设置</h4>
+                                    <p class="text-sm text-gray-600">个性化通知偏好设置</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">3 SP</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">待开始</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Epic Progress -->
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">进度</span>
+                        <span class="text-sm font-medium text-gray-900">0/3 完成</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div class="bg-green-500 h-2 rounded-full" style="width: 33%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Epic 3: 系统管理与监控 -->
+            <div id="epic-3" class="epic-card rounded-xl p-6 mb-6 border border-gray-200 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fa-solid fa-chart-line text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Epic 3: 系统管理与监控</h3>
+                            <p class="text-gray-600">后台管理和系统监控功能</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">低优先级</span>
+                        <button class="p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fa-solid fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stories for Epic 3 -->
+                <div class="space-y-3">
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-users text-cyan-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">用户管理后台</h4>
+                                    <p class="text-sm text-gray-600">管理员查看、编辑、禁用用户账户</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">13 SP</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">待开始</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-chart-bar text-pink-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">用户行为分析</h4>
+                                    <p class="text-sm text-gray-600">用户活跃度、登录统计等数据分析</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">8 SP</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">待开始</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-shield-alt text-red-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">安全监控</h4>
+                                    <p class="text-sm text-gray-600">异常登录检测、安全日志记录</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">21 SP</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">待开始</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-item rounded-lg p-4 border border-gray-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-file-export text-teal-500 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">数据导出功能</h4>
+                                    <p class="text-sm text-gray-600">用户数据批量导出，支持多种格式</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">5 SP</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">待开始</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Epic Progress -->
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">进度</span>
+                        <span class="text-sm font-medium text-gray-900">0/4 完成</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div class="bg-purple-500 h-2 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Statistics -->
+            <div id="summary-stats" class="bg-white rounded-xl p-6 border border-gray-200 shadow-lg">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">项目概览</h3>
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-blue-500">3</div>
+                        <div class="text-sm text-gray-600">Epic总数</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-500">11</div>
+                        <div class="text-sm text-gray-600">Story总数</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-orange-500">89</div>
+                        <div class="text-sm text-gray-600">总故事点</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-500">18%</div>
+                        <div class="text-sm text-gray-600">完成进度</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: Right Monitor & Management Panel -->
+    <div id="monitor-panel" class="w-80 bg-white border-l border-gray-200 flex flex-col shadow-lg">
+        <!-- Panel Header -->
+        <div id="monitor-header" class="p-4 border-b border-gray-100">
+            <h2 class="text-lg font-semibold text-gray-900 mb-2">监控管理</h2>
+            <div class="flex space-x-2">
+                <button class="flex-1 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-medium border border-blue-200">
+                    历史对话
+                </button>
+                <button class="flex-1 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-medium">
+                    参考资料
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION: Chat History -->
+        <div id="chat-history" class="flex-1 overflow-y-auto p-4">
+            <h3 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                <i class="fa-solid fa-history mr-2"></i>
+                历史对话
+            </h3>
+
+            <!-- History Items -->
+            <div class="space-y-3">
+                <div class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-900">电商用户系统需求分析</span>
+                        <span class="text-xs text-gray-500">2小时前</span>
+                    </div>
+                    <p class="text-xs text-gray-600">分析了用户管理系统的核心功能模块...</p>
+                    <div class="flex items-center mt-2 space-x-2">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">需求分析</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">已完成</span>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-900">API接口设计讨论</span>
+                        <span class="text-xs text-gray-500">昨天</span>
+                    </div>
+                    <p class="text-xs text-gray-600">讨论了RESTful API的设计规范...</p>
+                    <div class="flex items-center mt-2 space-x-2">
+                        <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">技术设计</span>
+                        <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">进行中</span>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-900">数据库设计优化</span>
+                        <span class="text-xs text-gray-500">3天前</span>
+                    </div>
+                    <p class="text-xs text-gray-600">优化了用户表和权限表的关系设计...</p>
+                    <div class="flex items-center mt-2 space-x-2">
+                        <span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">数据库</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">已完成</span>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-900">测试用例生成</span>
+                        <span class="text-xs text-gray-500">1周前</span>
+                    </div>
+                    <p class="text-xs text-gray-600">为用户注册功能生成了完整的测试用例...</p>
+                    <div class="flex items-center mt-2 space-x-2">
+                        <span class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs">测试</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">已完成</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: Reference Materials -->
+            <div id="reference-materials" class="mt-8">
+                <h3 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                    <i class="fa-solid fa-bookmark mr-2"></i>
+                    参考资料
+                </h3>
+
+                <div class="space-y-3">
+                    <div class="p-3 bg-blue-50 rounded-lg border border-blue-100">
+                        <div class="flex items-center mb-2">
+                            <i class="fa-solid fa-file-pdf text-red-500 mr-2"></i>
+                            <span class="text-sm font-medium text-gray-900">用户管理系统规范.pdf</span>
+                        </div>
+                        <p class="text-xs text-gray-600">企业级用户管理系统的设计规范和最佳实践</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">2.3 MB</span>
+                            <button class="text-xs text-blue-600 hover:text-blue-800">查看</button>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-green-50 rounded-lg border border-green-100">
+                        <div class="flex items-center mb-2">
+                            <i class="fa-solid fa-link text-green-500 mr-2"></i>
+                            <span class="text-sm font-medium text-gray-900">OAuth 2.0 官方文档</span>
+                        </div>
+                        <p class="text-xs text-gray-600">用户认证和授权的标准协议文档</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">外部链接</span>
+                            <button class="text-xs text-green-600 hover:text-green-800">访问</button>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-purple-50 rounded-lg border border-purple-100">
+                        <div class="flex items-center mb-2">
+                            <i class="fa-solid fa-code text-purple-500 mr-2"></i>
+                            <span class="text-sm font-medium text-gray-900">代码示例库</span>
+                        </div>
+                        <p class="text-xs text-gray-600">用户管理相关的代码示例和模板</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">GitHub</span>
+                            <button class="text-xs text-purple-600 hover:text-purple-800">查看</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: Notes & Comments -->
+            <div id="notes-section" class="mt-8">
+                <h3 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                    <i class="fa-solid fa-sticky-note mr-2"></i>
+                    备注与补充
+                </h3>
+
+                <div class="space-y-3">
+                    <div class="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-lightbulb text-yellow-500 mr-2 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-800">考虑添加社交登录功能，如微信、QQ登录</p>
+                                <span class="text-xs text-gray-500">30分钟前</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-exclamation-triangle text-orange-500 mr-2 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-800">需要考虑GDPR合规性，用户数据删除权</p>
+                                <span class="text-xs text-gray-500">1小时前</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-green-500 mr-2 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-800">密码复杂度规则已确认：8位以上，包含数字和字母</p>
+                                <span class="text-xs text-gray-500">2小时前</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: Quick Actions -->
+            <div id="quick-actions" class="mt-8">
+                <h3 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                    <i class="fa-solid fa-bolt mr-2"></i>
+                    快捷操作
+                </h3>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button class="p-3 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 text-xs font-medium">
+                        <i class="fa-solid fa-plus mb-1"></i>
+                        <div>添加备注</div>
+                    </button>
+                    <button class="p-3 bg-green-50 text-green-700 rounded-lg hover:bg-green-100 text-xs font-medium">
+                        <i class="fa-solid fa-share mb-1"></i>
+                        <div>分享结果</div>
+                    </button>
+                    <button class="p-3 bg-purple-50 text-purple-700 rounded-lg hover:bg-purple-100 text-xs font-medium">
+                        <i class="fa-solid fa-download mb-1"></i>
+                        <div>导出PDF</div>
+                    </button>
+                    <button class="p-3 bg-orange-50 text-orange-700 rounded-lg hover:bg-orange-100 text-xs font-medium">
+                        <i class="fa-solid fa-calendar mb-1"></i>
+                        <div>创建任务</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Footer -->
+        <div id="monitor-footer" class="p-4 border-t border-gray-100">
+            <div class="flex items-center justify-between text-xs text-gray-500">
+                <span>最后更新: 刚刚</span>
+                <button class="text-blue-500 hover:text-blue-700">
+                    <i class="fa-solid fa-refresh mr-1"></i>
+                    刷新
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+// Initialize chat functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-scroll chat messages
+    const chatMessages = document.getElementById('chat-messages');
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // Handle chat input
+    const chatInput = document.querySelector('#chat-input textarea');
+    const sendButton = document.querySelector('#chat-input .fa-paper-plane').parentElement;
+
+    sendButton.addEventListener('click', function() {
+        const message = chatInput.value.trim();
+        if (message) {
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'chat-bubble';
+            userMessage.innerHTML = `
+                <div class="flex items-start space-x-3 justify-end">
+                    <div class="bg-blue-500 rounded-lg p-3 max-w-full">
+                        <p class="text-sm text-white">${message}</p>
+                    </div>
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-8 h-8 rounded-full flex-shrink-0">
+                </div>
+            `;
+            chatMessages.appendChild(userMessage);
+
+            // Clear input
+            chatInput.value = '';
+
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Simulate AI response after delay
+            setTimeout(() => {
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'chat-bubble';
+                aiMessage.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center flex-shrink-0 ai-pulse">
+                            <i class="fa-solid fa-robot text-white text-sm"></i>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-3 max-w-full">
+                            <p class="text-sm text-gray-800">我正在处理您的请求，请稍等...</p>
+                            <div class="flex items-center mt-2 space-x-2">
+                                <button class="text-xs text-gray-500 hover:text-gray-700">
+                                    <i class="fa-solid fa-thumbs-up mr-1"></i>
+                                </button>
+                                <button class="text-xs text-gray-500 hover:text-gray-700">
+                                    <i class="fa-solid fa-thumbs-down mr-1"></i>
+                                </button>
+                                <button class="text-xs text-gray-500 hover:text-gray-700">
+                                    <i class="fa-solid fa-copy mr-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(aiMessage);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+    });
+
+    // Handle Enter key in chat input
+    chatInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendButton.click();
+        }
+    });
+
+    // Handle story item interactions
+    document.querySelectorAll('.story-item').forEach(item => {
+        item.addEventListener('click', function() {
+            // Add selection effect
+            document.querySelectorAll('.story-item').forEach(i => i.classList.remove('ring-2', 'ring-blue-500'));
+            this.classList.add('ring-2', 'ring-blue-500');
+        });
+    });
+
+    // Handle epic expansion/collapse
+    document.querySelectorAll('.epic-card').forEach(epic => {
+        const header = epic.querySelector('.flex.items-center.justify-between');
+        header.style.cursor = 'pointer';
+
+        header.addEventListener('click', function(e) {
+            if (e.target.tagName !== 'BUTTON' && !e.target.classList.contains('fa-solid')) {
+                const stories = epic.querySelector('.space-y-3');
+                const progress = epic.querySelector('.mt-4.pt-4');
+
+                if (stories.style.display === 'none') {
+                    stories.style.display = 'block';
+                    progress.style.display = 'block';
+                } else {
+                    stories.style.display = 'none';
+                    progress.style.display = 'none';
+                }
+            }
+        });
+    });
+
+    // Initialize tooltips and interactions
+    document.querySelectorAll('[title]').forEach(element => {
+        element.addEventListener('mouseenter', function() {
+            // Add hover effects
+            this.style.transform = 'translateY(-1px)';
+        });
+
+        element.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+});
+</script>
+
+
+</body></html>
