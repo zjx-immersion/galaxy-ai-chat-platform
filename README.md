@@ -1,11 +1,11 @@
-# 🤖 Galaxy AI Platform - 智能助手研究平台
+# 🤖 Galaxy AI Chat Platform - Vue.js智能助手研究平台
 
 [![Vue.js](https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=flat-square&logo=vue.js)](https://vuejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-4.x-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-一个基于Vue.js构建的现代化AI Agent研究平台，专注于智能助手交互、需求管理、文档检索和知识管理。
+一个基于Vue.js构建的现代化AI Agent聊天研究平台，专注于智能助手交互、需求管理、文档检索和知识管理，提供完整的聊天界面和可视化执行流程。
 
 ## ✨ 核心特性
 
